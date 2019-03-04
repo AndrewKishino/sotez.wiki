@@ -249,8 +249,8 @@ List of proposals with number of supporters
 
 ```javascript
 rpc.getProposals().then(proposals => {
-  console.log(proposals[0], proposals[0][0], proposals[0][1])
-  console.log(proposals[1], proposals[1][0], proposals[1][1])
+  console.log(proposals[0][0], proposals[0][1])
+  console.log(proposals[1][0], proposals[1][1])
 )
 ```
 
