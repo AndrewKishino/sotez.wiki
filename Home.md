@@ -1152,7 +1152,7 @@ Show the version of the ledger
 #### Examples
 
 ```javascript
-ledger.signOperation()
+ledger.getVersion()
   .then(({ major, minor, patch, bakingApp }) => console.log(major, minor, patch, bakingApp))
 ```
 
