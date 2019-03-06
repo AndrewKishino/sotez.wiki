@@ -1128,7 +1128,7 @@ Sign an operation with the ledger
 
 #### Parameters
 
--   `ledgerParams` **[Object][4]** The parameters of the signOperation function (optional, default `{}`)
+-   `ledgerParams` **[Object][4]** The parameters of the signOperation function
     -   `ledgerParams.path` **[string][1]** The ledger path (optional, default `44'/1729'/0'/0'`)
     -   `ledgerParams.rawTxHex` **[Boolean][2]** The transaction hex for the ledger to sign
     -   `ledgerParams.curve` **[Number][5]** The value which defines the curve (0x00=tz1, 0x01=tz2, 0x02=tz3) (optional, default `0x00`)
