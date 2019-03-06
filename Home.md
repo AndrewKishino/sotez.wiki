@@ -1138,7 +1138,7 @@ Sign an operation with the ledger
 ```javascript
 ledger.signOperation({
   path = "44'/1729'/0'/0'",
-  displayConfirm = true,
+  rawTxHex,
   curve = 0x00,
 }).then(({ signature }) => console.log(signature))
 ```
