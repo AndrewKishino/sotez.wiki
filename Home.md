@@ -68,6 +68,22 @@ Returns **[Promise][3]** The response of the query
 
 
 
+### setForgeLocal
+
+Sets the forging strategy to either local or remote
+
+#### Parameters
+
+-   `useLocal` **[Boolean][2]** Forge strategy true - local | false - remote (optional, default `true`)
+
+### setLocalForgeValidation
+
+Whether to validate locally forged operations against remotely forged operations
+
+#### Parameters
+
+-   `localValidation` **[Boolean][2]** Validate local forge (optional, default `false`)
+
 ### account
 
 Originate a new account
@@ -527,7 +543,7 @@ rpc.transfer({
     pkh: 'tz1fXdNLZ4jrkjtgJWMcfeNpFDK9mbCBsaV4',
   },
   fee: '1278',
-}).then(currentQuorum => console.log(currentQuorum))
+}).then(result => console.log(result))
 ```
 
 Returns **[Promise][3]** Object containing the injected operation hash
@@ -944,8 +960,6 @@ Forge operation bytes
 
 -   `head` **[Object][4]** The current head object of the chain
 -   `opOb` **[Object][4]** The operation object(s)
--   `forgeLocal` **[Boolean][2]** Locally forge the operation (optional, default `true`)
--   `validateLocalForge` **[Boolean][2]** Validate locally forged bytes against node forged bytes (optional, default `false`)
 
 #### Examples
 
