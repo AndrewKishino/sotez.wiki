@@ -1,7 +1,6 @@
 ### Table of Contents
-* [Node](https://github.com/AndrewKishino/sotez/wiki#node)
-* [RPC](https://github.com/AndrewKishino/sotez/wiki#rpc)
-* [Contract](https://github.com/AndrewKishino/sotez/wiki#contract)
+* [Sotez](https://github.com/AndrewKishino/sotez/wiki#sotez)
 * [Crypto](https://github.com/AndrewKishino/sotez/wiki#crypto)
+* [Forge](https://github.com/AndrewKishino/sotez/wiki#forge)
 * [Utility](https://github.com/AndrewKishino/sotez/wiki#utility)
-* [Tezos](https://github.com/AndrewKishino/sotez/wiki#tezos)
+* [Ledger](https://github.com/AndrewKishino/sotez/wiki#ledger)
