@@ -4,3 +4,4 @@
 * [Forge](https://github.com/AndrewKishino/sotez/wiki/Documentation#forge)
 * [Utility](https://github.com/AndrewKishino/sotez/wiki/Documentation#utility)
 * [Ledger](https://github.com/AndrewKishino/sotez/wiki/Documentation#ledger)
+* [Key](https://github.com/AndrewKishino/sotez/wiki/Documentation#key)
