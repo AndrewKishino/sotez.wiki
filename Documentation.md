@@ -905,14 +905,13 @@ Forge operation bytes
 
 #### Parameters
 
--   `head` **[Object][2]** The current head object of the chain
 -   `opOb` **[Object][2]** The operation object(s)
--   `counter` **[number][3]**
+-   `counter` **[number][3]** The current counter
 
 #### Examples
 
 ```javascript
-tezos.forge(head, {
+forge.forge({
   branch: head.hash,
   contents: [{
     kind: 'transaction',
@@ -924,7 +923,7 @@ tezos.forge(head, {
     amount: '100000000',
     destination: 'tz1RvhdZ5pcjD19vCCK9PgZpnmErTba3dsBs',
   }],
-}).then(({ opbytes, opOb }) => console.log(opbytes, opOb))
+}, 59326).then(({ opbytes, opOb }) => console.log(opbytes, opOb))
 ```
 
 Returns **[String][1]** Forged operation bytes
