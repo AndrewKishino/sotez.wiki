@@ -912,7 +912,7 @@ Forge operation bytes
 
 ```javascript
 forge.forge({
-  branch: head.hash,
+  branch: 'BKvjkVa7QxS99ckCEbTRtXm9pLxAGz9Km5AgHciHw8Xzkeo2jMS',
   contents: [{
     kind: 'transaction',
     source: 'tz1fXdNLZ4jrkjtgJWMcfeNpFDK9mbCBsaV4',
