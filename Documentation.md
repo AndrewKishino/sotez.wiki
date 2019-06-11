@@ -96,7 +96,7 @@ Originate a new account
 
 ```javascript
 sotez.account({
-  amount: 10,
+  balance: 10,
   spendable: true,
   delegatable: true,
   delegate: 'tz1fXdNLZ4jrkjtgJWMcfeNpFDK9mbCBsaV4',
