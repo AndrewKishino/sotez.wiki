@@ -541,6 +541,7 @@ Set a delegate for an account
 
 -   `paramObject` **[Object][2]** The parameters for the operation
     -   `paramObject.delegate` **[String][1]?** The delegate for the new account
+    -   `paramObject.source` **[String][1]?** The source for the operation
     -   `paramObject.fee` **[Number][3]** The fee to set for the transaction (optional, default `1278`)
     -   `paramObject.gasLimit` **[Number][3]** The gas limit to set for the transaction (optional, default `10000`)
     -   `paramObject.storageLimit` **[Number][3]** The storage limit to set for the transaction (optional, default `0`)
