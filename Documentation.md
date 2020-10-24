@@ -4,26 +4,10 @@
 
 Main Sotez Library
 
-### Parameters
-
--   `provider`   (optional, default `'http://127.0.0.1:8732'`)
--   `chain`   (optional, default `'main'`)
--   `options`   (optional, default `{}`)
-
 ### Examples
 
 ```javascript
-/**
- * Possible options:
- * {
- *   defaultFee: string; // sets a default fee for transactions
- *   localForge: boolean; // forge transactions locally (default true)
- *   validateLocalForge: boolean; // validate locally forged transactions against a remote rpc (default false)
- *   debugMode: boolean; // enable verbose logging (default false)
- *   useMutez: boolean; // use mutez values for all amounts (default true)
- * }
- */
-import Sotez from 'sotez';
+import { Sotez } from 'sotez';
 const sotez = new Sotez('https://127.0.0.1:8732', 'main', { defaultFee: 1275, useMutez: false });
 await sotez.importKey('edskRv6ZnkLQMVustbYHFPNsABu1Js6pEEWyMUFJQTqEZjVCU2WHh8ckcc7YA4uBzPiJjZCsv3pC1NDdV99AnyLzPjSip4uC3y');
 sotez.transfer({
@@ -32,17 +16,6 @@ sotez.transfer({
 });
 ```
 
-### \_getManagerKey
-
-Get the mananger key from the protocol dependent query
-
-#### Parameters
-
--   `manager` **([Object][1] \| [string][2])** The manager key query response
--   `protocol` **[string][2]** The protocol of the current block
-
-Returns **[string][2]** If manager exists, returns the manager key
-
 ### account
 
 Originate a new account
@@ -50,13 +23,13 @@ Originate a new account
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the origination
-    -   `paramObject.balance` **[number][3]** The amount in tez to transfer for the initial balance
-    -   `paramObject.spendable` **[boolean][4]?** Whether the keyholder can spend the balance from the new account
-    -   `paramObject.delegatable` **[boolean][4]?** Whether the new account is delegatable
-    -   `paramObject.delegate` **[string][2]?** The delegate for the new account
-    -   `paramObject.fee` **[number][3]** The fee to set for the transaction (optional, default `1420`)
-    -   `paramObject.gasLimit` **[number][3]** The gas limit to set for the transaction (optional, default `10600`)
-    -   `paramObject.storageLimit` **[number][3]** The storage limit to set for the transaction (optional, default `257`)
+    -   `paramObject.balance` **[number][2]** The amount in tez to transfer for the initial balance
+    -   `paramObject.spendable` **[boolean][3]?** Whether the keyholder can spend the balance from the new account
+    -   `paramObject.delegatable` **[boolean][3]?** Whether the new account is delegatable
+    -   `paramObject.delegate` **[string][4]?** The delegate for the new account
+    -   `paramObject.fee` **[number][2]** The fee to set for the transaction (optional, default `1420`)
+    -   `paramObject.gasLimit` **[number][2]** The gas limit to set for the transaction (optional, default `10600`)
+    -   `paramObject.storageLimit` **[number][2]** The storage limit to set for the transaction (optional, default `257`)
 
 #### Examples
 
@@ -78,7 +51,7 @@ Activate an account
 #### Parameters
 
 -   `pkh` **[Object][1]** The public key hash of the account
--   `secret` **[string][2]** The secret to activate the account
+-   `secret` **[string][4]** The secret to activate the account
 
 #### Examples
 
@@ -95,9 +68,9 @@ Check for the inclusion of an operation in new blocks
 
 #### Parameters
 
--   `hash` **[string][2]** The operation hash to check
--   `interval` **[number][3]** The interval to check new blocks (optional, default `10`)
--   `timeout` **[number][3]** The time before the operation times out (optional, default `180`)
+-   `hash` **[string][4]** The operation hash to check
+-   `interval` **[number][2]** The interval to check new blocks (optional, default `10`)
+-   `timeout` **[number][2]** The time before the operation times out (optional, default `180`)
 
 #### Examples
 
@@ -114,7 +87,7 @@ Queries the rpc endpoint with an optional payload
 
 #### Parameters
 
--   `path` **[string][2]** The path to query
+-   `path` **[string][4]** The path to query
 -   `payload` **[Object][1]** The payload of the request
 
 Returns **[Promise][5]** The response of the rpc call
@@ -125,7 +98,7 @@ Get the baker information for an address
 
 #### Parameters
 
--   `address` **[string][2]** The contract for which to retrieve the baker information
+-   `address` **[string][4]** The contract for which to retrieve the baker information
 
 #### Examples
 
@@ -160,7 +133,7 @@ Get the balance for a contract
 
 #### Parameters
 
--   `address` **[string][2]** The contract for which to retrieve the balance
+-   `address` **[string][4]** The contract for which to retrieve the balance
 
 #### Examples
 
@@ -201,7 +174,7 @@ Get the counter for an contract
 
 #### Parameters
 
--   `address` **[string][2]** The contract for which to retrieve the counter
+-   `address` **[string][4]** The contract for which to retrieve the counter
 
 #### Examples
 
@@ -254,7 +227,7 @@ Get the delegate for a contract
 
 #### Parameters
 
--   `address` **[string][2]** The contract for which to retrieve the delegate
+-   `address` **[string][4]** The contract for which to retrieve the delegate
 
 #### Examples
 
@@ -331,7 +304,7 @@ Get the manager for a contract
 
 #### Parameters
 
--   `address` **[string][2]** The contract for which to retrieve the manager
+-   `address` **[string][4]** The contract for which to retrieve the manager
 
 #### Examples
 
@@ -341,6 +314,17 @@ sotez.getManager('tz1fXdNLZ4jrkjtgJWMcfeNpFDK9mbCBsaV4')
 ```
 
 Returns **[Promise][5]** The manager of a contract
+
+### getManagerKey
+
+Get the mananger key from the protocol dependent query
+
+#### Parameters
+
+-   `manager` **([Object][1] \| [string][4])** The manager key query response
+-   `protocol` **[string][4]** The protocol of the current block
+
+Returns **[string][4]** If manager exists, returns the manager key
 
 ### getProposals
 
@@ -363,9 +347,9 @@ Import a secret key
 
 #### Parameters
 
--   `key` **[string][2]** The secret key
--   `passphrase` **[string][2]?** The passphrase of the encrypted key
--   `email` **[string][2]?** The email associated with the fundraiser account
+-   `key` **[string][4]** The secret key
+-   `passphrase` **[string][4]?** The passphrase of the encrypted key
+-   `email` **[string][4]?** The email associated with the fundraiser account
 
 #### Examples
 
@@ -373,20 +357,26 @@ Import a secret key
 await sotez.importKey('edskRv6ZnkLQMVustbYHFPNsABu1Js6pEEWyMUFJQTqEZjVCU2WHh8ckcc7YA4uBzPiJjZCsv3pC1NDdV99AnyLzPjSip4uC3y')
 ```
 
+Returns **[Promise][5]&lt;void>** 
+
 ### importLedger
 
 Import a ledger public key
 
 #### Parameters
 
--   `path` **[string][2]** The ledger path (optional, default `"44'/1729'/0'/0'"`)
--   `curve` **[number][3]** The curve parameter (optional, default `0x00`)
+-   `transport` **[Object][1]** The ledger transport ([https://github.com/LedgerHQ/ledgerjs][6] - previously u2f for web and node-hid for node)
+-   `path` **[string][4]** The ledger path (optional, default `"44'/1729'/0'/0'"`)
+-   `curve` **[string][4]** The curve parameter (optional, default `"tz1"`)
 
 #### Examples
 
 ```javascript
-await sotez.importLedger();
+import TransportNodeHid from "@ledgerhq/hw-transport-node-hid";
+await sotez.importLedger(TransportNodeHid, "44'/1729'/0'/0'");
 ```
+
+Returns **[Promise][5]&lt;void>** 
 
 ### inject
 
@@ -395,9 +385,40 @@ Inject an operation
 #### Parameters
 
 -   `opOb` **[Object][1]** The operation object
--   `sopbytes` **[string][2]** The signed operation bytes
+-   `sopbytes` **[string][4]** The signed operation bytes
 
 Returns **[Promise][5]** Object containing the injected operation hash
+
+### loadContract
+
+Looks up a contract and returns an initialized contract
+
+#### Parameters
+
+-   `address` **[Object][1]** The contract address
+
+#### Examples
+
+```javascript
+// Load contract
+const contract = await sotez.loadContract('KT1MKm4ynxPSzRjw26jPSJbaMFTqTc4dVPdK');
+// List defined contract methods
+const { methods } = contract;
+// Retrieve contract storage
+const storage = contract.storage();
+// Get big map keys
+await storage.ledger.get('tz1P1n8LvweoarK3DTPSnAHtiGVRujhvR2vk');
+// Determine method schema
+await contract.methods.transfer('tz1P1n8LvweoarK3DTPSnAHtiGVRujhvR2vk', 100).schema();
+// Send contract operation
+await contract.methods.transfer('tz1P1n8LvweoarK3DTPSnAHtiGVRujhvR2vk', 100).send({
+  fee: '100000',
+  gasLimit: '800000',
+  storageLimit: '60000',
+});
+```
+
+Returns **[Promise][5]** An initialized contract class
 
 ### originate
 
@@ -406,15 +427,15 @@ Originate a new contract
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the operation
-    -   `paramObject.balance` **[number][3]** The amount in tez to transfer for the initial balance
-    -   `paramObject.code` **([string][2] | Micheline)** The code to deploy for the contract
-    -   `paramObject.init` **([string][2] | Micheline)** The initial storage of the contract
-    -   `paramObject.spendable` **[boolean][4]** Whether the keyholder can spend the balance from the new account (optional, default `false`)
-    -   `paramObject.delegatable` **[boolean][4]** Whether the new account is delegatable (optional, default `false`)
-    -   `paramObject.delegate` **[string][2]?** The delegate for the new account
-    -   `paramObject.fee` **[number][3]** The fee to set for the transaction (optional, default `1420`)
-    -   `paramObject.gasLimit` **[number][3]** The gas limit to set for the transaction (optional, default `10600`)
-    -   `paramObject.storageLimit` **[number][3]** The storage limit to set for the transaction (optional, default `257`)
+    -   `paramObject.balance` **[number][2]** The amount in tez to transfer for the initial balance
+    -   `paramObject.code` **([string][4] | Micheline)** The code to deploy for the contract
+    -   `paramObject.init` **([string][4] | Micheline)** The initial storage of the contract
+    -   `paramObject.spendable` **[boolean][3]** Whether the keyholder can spend the balance from the new account (optional, default `false`)
+    -   `paramObject.delegatable` **[boolean][3]** Whether the new account is delegatable (optional, default `false`)
+    -   `paramObject.delegate` **[string][4]?** The delegate for the new account
+    -   `paramObject.fee` **[number][2]** The fee to set for the transaction (optional, default `1420`)
+    -   `paramObject.gasLimit` **[number][2]** The gas limit to set for the transaction (optional, default `10600`)
+    -   `paramObject.storageLimit` **[number][2]** The storage limit to set for the transaction (optional, default `257`)
 
 Returns **[Promise][5]** Object containing the injected operation hash
 
@@ -424,8 +445,8 @@ Serializes a piece of data to a binary representation
 
 #### Parameters
 
--   `data` **([string][2] | Micheline)** 
--   `type` **([string][2] | Micheline)** 
+-   `data` **([string][4] | Micheline)** The data
+-   `type` **([string][4] | Micheline)** The data type
 
 Returns **[Promise][5]** Serialized data
 
@@ -436,45 +457,26 @@ Prepares an operation
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the operation
-    -   `paramObject.operation` **([Object][1] \| [Array][6])** The operation to include in the transaction
-    -   `paramObject.source`  
-    -   `paramObject.skipCounter`   (optional, default `false`)
+    -   `paramObject.operation` **([Object][1] \| [Array][7])** The operation to include in the transaction
+    -   `paramObject.source` **[string][4]?** The source address of the operation
+    -   `paramObject.skipCounter` **[boolean][3]** Skip incrementing the counter within sotez (optional, default `false`)
 
 #### Examples
 
 ```javascript
 sotez.prepareOperation({
-  operation: {
-    kind: 'transaction',
-    fee: '1420',
-    gas_limit: '10600',
-    storage_limit: '300',
-    amount: '1000',
-    destination: 'tz1RvhdZ5pcjD19vCCK9PgZpnmErTba3dsBs',
-  }
+operation: {
+kind: 'transaction',
+fee: '1420',
+gas_limit: '10600',
+storage_limit: '300',
+amount: '1000',
+destination: 'tz1RvhdZ5pcjD19vCCK9PgZpnmErTba3dsBs',
+}
 }).then(({ opbytes, opOb, counter }) => console.log(opbytes, opOb, counter));
 ```
 
 Returns **[Promise][5]** Object containing the prepared operation
-
-### query
-
-Queries a node given a path and payload
-
-#### Parameters
-
--   `path` **[string][2]** The RPC path to query
--   `payload` **[string][2]** The payload of the query
--   `method` **[string][2]** The request method. Either 'GET' or 'POST'
-
-#### Examples
-
-```javascript
-sotez.query(`/chains/main/blocks/head`)
- .then(head => console.log(head));
-```
-
-Returns **[Promise][5]** The response of the query
 
 ### registerDelegate
 
@@ -483,9 +485,9 @@ Register an account as a delegate
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the operation (optional, default `{}`)
-    -   `paramObject.fee` **[number][3]** The fee to set for the transaction (optional, default `1420`)
-    -   `paramObject.gasLimit` **[number][3]** The gas limit to set for the transaction (optional, default `10600`)
-    -   `paramObject.storageLimit` **[number][3]** The storage limit to set for the transaction (optional, default `0`)
+    -   `paramObject.fee` **[number][2]** The fee to set for the transaction (optional, default `1420`)
+    -   `paramObject.gasLimit` **[number][2]** The gas limit to set for the transaction (optional, default `10600`)
+    -   `paramObject.storageLimit` **[number][2]** The storage limit to set for the transaction (optional, default `0`)
 
 Returns **[Promise][5]** Object containing the injected operation hash
 
@@ -495,11 +497,11 @@ Runs or traces code against an input and storage
 
 #### Parameters
 
--   `code` **([string][2] | Micheline)** Code to run
--   `amount` **[number][3]** Amount in tez to send
--   `input` **([string][2] | Micheline)** Input to run though code
--   `storage` **([string][2] | Micheline)** State of storage
--   `trace` **[boolean][4]** Whether to trace (optional, default `false`)
+-   `code` **([string][4] | Micheline)** Code to run
+-   `amount` **[number][2]** Amount in tez to send
+-   `input` **([string][4] | Micheline)** Input to run though code
+-   `storage` **([string][4] | Micheline)** State of storage
+-   `trace` **[boolean][3]** Whether to trace (optional, default `false`)
 
 Returns **[Promise][5]** Run results
 
@@ -510,10 +512,10 @@ Send an operation
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the operation
-    -   `paramObject.operation` **([Object][1] \| [Array][6])** The operation to include in the transaction
-    -   `paramObject.source` **[string][2]?** The source address of the operation
-    -   `paramObject.skipPrevalidation` **[boolean][4]** Skip prevalidation before injecting operation (optional, default `false`)
-    -   `paramObject.skipSignature` **[boolean][4]** Use default signature for specific transactions (optional, default `false`)
+    -   `paramObject.operation` **([Object][1] \| [Array][7])** The operation to include in the transaction
+    -   `paramObject.source` **[string][4]?** The source address of the operation
+    -   `paramObject.skipPrevalidation` **[boolean][3]** Skip prevalidation before injecting operation (optional, default `false`)
+    -   `paramObject.skipSignature` **[boolean][3]** Use default signature for specific transactions (optional, default `false`)
 
 #### Examples
 
@@ -541,11 +543,11 @@ Set a delegate for an account
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the operation
-    -   `paramObject.delegate` **[string][2]?** The delegate for the new account
-    -   `paramObject.fee` **[number][3]** The fee to set for the transaction (optional, default `1420`)
-    -   `paramObject.gasLimit` **[number][3]** The gas limit to set for the transaction (optional, default `10600`)
-    -   `paramObject.storageLimit` **[number][3]** The storage limit to set for the transaction (optional, default `0`)
-    -   `paramObject.source`   (optional, default `this.key.publicKeyHash()`)
+    -   `paramObject.delegate` **[string][4]?** The delegate for the new account
+    -   `paramObject.source` **[string][4]?** The source address of the operation (optional, default `this.key.publicKeyHash()`)
+    -   `paramObject.fee` **[number][2]** The fee to set for the transaction (optional, default `1420`)
+    -   `paramObject.gasLimit` **[number][2]** The gas limit to set for the transaction (optional, default `10600`)
+    -   `paramObject.storageLimit` **[number][2]** The storage limit to set for the transaction (optional, default `0`)
 
 Returns **[Promise][5]** Object containing the injected operation hash
 
@@ -555,7 +557,7 @@ Inject an operation without prevalidation
 
 #### Parameters
 
--   `sopbytes` **[string][2]** The signed operation bytes
+-   `sopbytes` **[string][4]** The signed operation bytes
 
 Returns **[Promise][5]** Object containing the injected operation hash
 
@@ -566,21 +568,21 @@ Simulate an operation
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the operation
-    -   `paramObject.operation` **([Object][1] \| [Array][6])** The operation to include in the transaction
-    -   `paramObject.source`  
+    -   `paramObject.operation` **([Object][1] \| [Array][7])** The operation to include in the transaction
+    -   `paramObject.source` **[string][4]?** The source address of the operation
 
 #### Examples
 
 ```javascript
 sotez.simulateOperation({
-  operation: {
-    kind: 'transaction',
-    fee: '1420',
-    gas_limit: '10600',
-    storage_limit: '300',
-    amount: '1000',
-    destination: 'tz1RvhdZ5pcjD19vCCK9PgZpnmErTba3dsBs',
-  },
+operation: {
+kind: 'transaction',
+fee: '1420',
+gas_limit: '10600',
+storage_limit: '300',
+amount: '1000',
+destination: 'tz1RvhdZ5pcjD19vCCK9PgZpnmErTba3dsBs',
+},
 }).then(result => console.log(result));
 ```
 
@@ -593,13 +595,13 @@ Transfer operation
 #### Parameters
 
 -   `paramObject` **[Object][1]** The parameters for the operation
-    -   `paramObject.to` **[string][2]** The address of the recipient
-    -   `paramObject.amount` **[number][3]** The amount in tez to transfer for the initial balance
-    -   `paramObject.source` **[string][2]?** The source address of the transfer
-    -   `paramObject.fee` **[number][3]** The fee to set for the transaction (optional, default `1420`)
-    -   `paramObject.parameters` **[string][2]?** The parameter for the transaction
-    -   `paramObject.gasLimit` **[number][3]** The gas limit to set for the transaction (optional, default `10600`)
-    -   `paramObject.storageLimit` **[number][3]** The storage limit to set for the transaction (optional, default `300`)
+    -   `paramObject.to` **[string][4]** The address of the recipient
+    -   `paramObject.amount` **[number][2]** The amount in tez to transfer for the initial balance
+    -   `paramObject.source` **[string][4]?** The source address of the transfer
+    -   `paramObject.fee` **[number][2]** The fee to set for the transaction (optional, default `1420`)
+    -   `paramObject.parameters` **[string][4]?** The parameter for the transaction
+    -   `paramObject.gasLimit` **[number][2]** The gas limit to set for the transaction (optional, default `10600`)
+    -   `paramObject.storageLimit` **[number][2]** The storage limit to set for the transaction (optional, default `300`)
 
 #### Examples
 
@@ -619,8 +621,8 @@ Typechecks the provided code
 
 #### Parameters
 
--   `code` **([string][2] | Micheline)** The code to typecheck
--   `gas` **[number][3]** The the gas limit (optional, default `10000`)
+-   `code` **([string][4] | Micheline)** The code to typecheck
+-   `gas` **[number][2]** The the gas limit (optional, default `10000`)
 
 Returns **[Promise][5]** Typecheck result
 
@@ -630,22 +632,24 @@ Typechecks data against a type
 
 #### Parameters
 
--   `data` **([string][2] | Micheline)** 
--   `type` **([string][2] | Micheline)** 
+-   `data` **([string][4] | Micheline)** The data
+-   `type` **([string][4] | Micheline)** The data type
 
 Returns **[Promise][5]** Typecheck result
 
 [1]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
 
-[2]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[2]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
 
-[3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
 
-[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
 
 [5]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
-[6]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[6]: https://github.com/LedgerHQ/ledgerjs
+
+[7]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
 
 
 ## Key
@@ -664,7 +668,7 @@ Creates a key object from a base58 encoded key.
     -   `KeyConstructor.passphrase` **[string][2]?** The passphrase used if the key provided is an encrypted private key or a fundraiser key
     -   `KeyConstructor.email` **[string][2]?** Email used if a fundraiser key is passed
     -   `KeyConstructor.ledgerPath` **[string][2]** Ledger derivation path (optional, default `"44'/1729'/0'/0'"`)
-    -   `KeyConstructor.ledgerCurve` **[number][3]** Ledger curve (optional, default `0x00`)
+    -   `KeyConstructor.ledgerCurve` **[string][2]** Ledger curve (optional, default `tz1`)
 
 ### Examples
 
@@ -701,29 +705,119 @@ Sign a raw sequence of bytes
 #### Parameters
 
 -   `bytes` **[string][2]** Sequence of bytes, raw format or hexadecimal notation
--   `watermark` **[Uint8Array][4]** The watermark bytes
+-   `magicBytes` **[Uint8Array][3]** The magic bytes for the operation
 
-Returns **[Promise][5]** The signature object
+Returns **[Promise][4]** The signature object
 
 ### verify
 
-Verify signature, throw error if it is not valid
+Verify signature
 
 #### Parameters
 
 -   `bytes` **[string][2]** Sequance of bytes, raw format or hexadecimal notation
 -   `signature` **[string][2]** A signature in base58 encoding
--   `publicKey`   (optional, default `this.publicKey()`)
+-   `publicKey` **[string][2]** A public key (optional, default `this.publicKey()`)
+
+Returns **[boolean][5]** Whether the signature is valid
 
 [1]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
 
 [2]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
 
-[3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
 
-[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
-[5]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[5]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+
+
+## Contract
+
+<!-- Generated by documentation.js. Update this documentation by updating the source code. -->
+
+## Contract
+
+Creates an initialized contract class abstraction
+
+### Parameters
+
+-   `client` **[Object][1]** Initialized Sotez client
+-   `address` **[string][2]** Contract address
+
+### Examples
+
+```javascript
+const contract = new Contract(sotez, 'KT1MKm4ynxPSzRjw26jPSJbaMFTqTc4dVPdK');
+```
+
+### balance
+
+Return the contract balance
+
+Returns **[Promise][3]&lt;[string][2]>** The contract balance
+
+### storage
+
+Return a friendly representation of the smart contract storage
+
+Returns **[Promise][3]** The contract storage
+
+## Contract
+
+### balance
+
+Return the contract balance
+
+Returns **[Promise][3]&lt;[string][2]>** The contract balance
+
+### storage
+
+Return a friendly representation of the smart contract storage
+
+Returns **[Promise][3]** The contract storage
+
+## BigMapAbstraction
+
+## ContractMethod
+
+Utility class to send smart contract operation
+
+### send
+
+Send the smart contract operation
+
+#### Parameters
+
+-   `params` **Partial&lt;SendParams>** generic operation parameter
+
+Returns **[Promise][3]** The operation hash of the transfer
+
+## ContractMethod
+
+### send
+
+Send the smart contract operation
+
+#### Parameters
+
+-   `params` **Partial&lt;SendParams>** generic operation parameter
+
+Returns **[Promise][3]** The operation hash of the transfer
+
+## Error
+
+## get
+
+Get the schema of the smart contract method
+
+Returns **any** The contract schema
+
+[1]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+
+[2]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+
+[3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
 
 ## Crypto
@@ -752,7 +846,7 @@ Extract key pairs from a secret key
 ### Examples
 
 ```javascript
-crypto.extractKeys('edskRqAF8s2MKKqRMxq53CYYLMnrqvokMyrtmPRFd5H9osc4bFmqKBY119jiiqKQMti2frLAoKGgZSQN3Lc3ybf5sgPUy38e5A')
+cryptoUtils.extractKeys('edskRqAF8s2MKKqRMxq53CYYLMnrqvokMyrtmPRFd5H9osc4bFmqKBY119jiiqKQMti2frLAoKGgZSQN3Lc3ybf5sgPUy38e5A')
   .then(({ sk, pk, pkh }) => console.log(sk, pk, pkh));
 ```
 
@@ -770,7 +864,7 @@ Generate a new key pair given a mnemonic and passphrase
 ### Examples
 
 ```javascript
-crypto.generateKeys('raw peace visual boil prefer rebel anchor right elegant side gossip enroll force salmon between', 'my_password_123')
+cryptoUtils.generateKeys('raw peace visual boil prefer rebel anchor right elegant side gossip enroll force salmon between', 'my_password_123')
   .then(({ mnemonic, passphrase, sk, pk, pkh }) => console.log(mnemonic, passphrase, sk, pk, pkh));
 ```
 
@@ -790,16 +884,16 @@ Sign bytes
 
 -   `bytes` **[string][1]** The bytes to sign
 -   `sk` **[string][1]** The secret key to sign the bytes with
--   `wm` **[Object][4]** The watermark bytes
+-   `magicBytes` **[Object][4]** The magic bytes for the operation
 -   `password` **[string][1]?** The password used to encrypt the sk (optional, default `''`)
 
 ### Examples
 
 ```javascript
-import { watermark } from 'sotez';
+import { magicBytes as magicBytesMap } from 'sotez';
 
-crypto.sign(opbytes, keys.sk, watermark.generic)
-  .then(({ bytes, sig, edsig, sbytes }) => console.log(bytes, sig, edsig, sbytes));
+cryptoUtils.sign(opbytes, keys.sk, magicBytesMap.generic)
+  .then(({ bytes, magicBytes, sig, edsig, sbytes }) => console.log(bytes, magicBytes, sig, edsig, sbytes));
 ```
 
 Returns **[Promise][3]** The signed bytes
@@ -810,11 +904,11 @@ Verify signed bytes
 
 ### Parameters
 
--   `bytes` **[String][1]** The signed bytes
--   `sig` **[String][1]** The signature of the signed bytes
--   `pk` **[String][1]** The public key
+-   `bytes` **[string][1]** The signed bytes
+-   `sig` **[string][1]** The signature of the signed bytes
+-   `pk` **[string][1]** The public key
 
-Returns **[Boolean][2]** Whether the signed bytes are valid
+Returns **[boolean][2]** Whether the signed bytes are valid
 
 [1]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
 
@@ -895,20 +989,11 @@ Returns **[string][2]** Forged operation bytes
 
 Forge double_baking_evidence operation bytes
 
-### Parameters
-
--   `opArg` **[Object][1]** Operation to forge
--   `protocol` **[string][2]** Current protocol
-
 Returns **[string][2]** Forged operation bytes
 
 ## doubleEndorsementEvidence
 
 Forge double_endorsement_evidence operation bytes
-
-### Parameters
-
--   `opArg` **[Object][1]** Operation to forge
 
 Returns **[string][2]** Forged operation bytes
 
@@ -929,7 +1014,8 @@ Forge endorsement operation bytes
 ### Parameters
 
 -   `opArg` **[Object][1]** Operation to forge
--   `protocol` **[string][2]** Current protocol
+
+Returns **[string][2]** Forged operation bytes
 
 ## forge
 
@@ -939,7 +1025,7 @@ Forge operation bytes
 
 -   `opOb` **[Object][1]** The operation object(s)
 -   `counter` **[number][4]** The current counter for the account
--   `protocol`  
+-   `protocol` **[string][2]** The current block protocol
 
 ### Examples
 
@@ -990,17 +1076,13 @@ Forge parameter bytes
 ### Parameters
 
 -   `parameter` **[string][2]** Script to forge
--   `protocol`  
+-   `protocol` **[string][2]** The current block protocol
 
 Returns **[string][2]** Forged parameter bytes
 
 ## proposals
 
 Forge proposals operation bytes
-
-### Parameters
-
--   `opArg` **[Object][1]** Operation to forge
 
 Returns **[string][2]** Forged operation bytes
 
@@ -1042,6 +1124,8 @@ Forge script bytes
 ### Parameters
 
 -   `scriptArg` **[Object][1]** Script to forge
+    -   `scriptArg.code` **[string][2]** Script code
+    -   `scriptArg.storage` **[string][2]** Script storage
 
 Returns **[string][2]** Forged script bytes
 
@@ -1115,26 +1199,32 @@ Get the public key and public key hash from the ledger
 
 ### Parameters
 
--   `ledgerParams` **[Object][1]** The parameters of the getAddress function (optional, default `{}`)
+-   `ledgerParams` **[Object][1]** The parameters of the getAddress function (optional, default `{transport:LedgerTransport}`)
+    -   `ledgerParams.transport` **[Object][1]** The ledger transport to interface with
     -   `ledgerParams.path` **[string][2]** The ledger path (optional, default `44'/1729'/0'/0'`)
     -   `ledgerParams.displayConfirm` **[boolean][3]** Whether to display a confirmation the ledger (optional, default `false`)
-    -   `ledgerParams.curve` **[number][4]** The value which defines the curve (0x00=tz1, 0x01=tz2, 0x02=tz3) (optional, default `0x00`)
+    -   `ledgerParams.curve` **[string][2]** The value which defines the curve (tz1=0x00, tz2=0x01, tz3=0x02) (optional, default `tz1`)
 
 ### Examples
 
 ```javascript
 ledger.getAddress({
+  transport: LedgerTransport,
   path = "44'/1729'/0'/0'",
   displayConfirm = true,
-  curve = 0x00,
+  curve = 'tz1',
 }).then(({ address, publicKey }) => console.log(address, publicKey));
 ```
 
-Returns **[Promise][5]** The public key and public key hash
+Returns **[Promise][4]** The public key and public key hash
 
 ## getVersion
 
 Show the version of the ledger
+
+### Parameters
+
+-   `transport` **LedgerTransport** The parameters of the signOperation function
 
 ### Examples
 
@@ -1143,7 +1233,7 @@ ledger.getVersion()
   .then(({ major, minor, patch, bakingApp }) => console.log(major, minor, patch, bakingApp));
 ```
 
-Returns **[Promise][5]** The version info
+Returns **[Promise][4]** The version info
 
 ## signOperation
 
@@ -1152,10 +1242,11 @@ Sign an operation with the ledger
 ### Parameters
 
 -   `ledgerParams` **[Object][1]** The parameters of the signOperation function
+    -   `ledgerParams.transport` **[Object][1]** The ledger transport to interface with
     -   `ledgerParams.path` **[string][2]** The ledger path (optional, default `44'/1729'/0'/0'`)
     -   `ledgerParams.rawTxHex` **[boolean][3]** The transaction hex for the ledger to sign
-    -   `ledgerParams.curve` **[number][4]** The value which defines the curve (0x00=tz1, 0x01=tz2, 0x02=tz3) (optional, default `0x00`)
-    -   `ledgerParams.watermark` **[Uint8Array][6]** The watermark bytes (optional, default `'03'`)
+    -   `ledgerParams.curve` **[string][2]** The value which defines the curve (tz1=0x00, tz2=0x01, tz3=0x02) (optional, default `tz1`)
+    -   `ledgerParams.magicBytes` **[Uint8Array][5]** The magic bytes for the operation (optional, default `'03'`)
 
 ### Examples
 
@@ -1163,11 +1254,11 @@ Sign an operation with the ledger
 ledger.signOperation({
   path = "44'/1729'/0'/0'",
   rawTxHex,
-  curve = 0x00,
+  curve = 'tz1',
 }).then((signature) => console.log(signature));
 ```
 
-Returns **[Promise][5]** The signed operation
+Returns **[Promise][4]** The signed operation
 
 [1]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
 
@@ -1175,11 +1266,9 @@ Returns **[Promise][5]** The signed operation
 
 [3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
 
-[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
-[5]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-
-[6]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+[5]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
 
 
 ## Utility
@@ -1202,9 +1291,8 @@ Base58 decode
 
 ### Parameters
 
--   `enc`  
+-   `enc` **[string][1]** The value to decode
 -   `prefixArg` **[Object][2]** The Uint8Array prefix values
--   `payload` **[string][1]** The value to decode
 
 Returns **[Object][2]** The decoded base58 value
 
@@ -1228,6 +1316,16 @@ Buffer to hex
 -   `buffer` **[Object][2]** The buffer to convert to hex
 
 Returns **[string][1]** Converted hex value
+
+## encodeExpr
+
+Encodes an expression
+
+### Parameters
+
+-   `value` **[string][1]** The value to encode
+
+Returns **[string][1]** The base58 encoded expression
 
 ## hex2buf
 
@@ -1289,14 +1387,16 @@ Returns **[number][4]** The mutez amount converted to tez
 [4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
 
 
-[7]: #sotez
+[8]: #sotez
 
-[8]: #key
+[9]: #key
 
-[9]: #crypto
+[10]: #contract
 
-[10]: #forge
+[11]: #crypto
 
-[11]: #ledger
+[12]: #forge
 
-[12]: #utility
+[13]: #ledger
+
+[14]: #utility
