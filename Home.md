@@ -482,3 +482,45 @@ const setupKey = async () => {
 
 setupKey();
 ```
+
+You can also load a fundraiser account into the key
+
+```js
+import { Key } from 'sotez';
+
+const FUNDRAISER_ACCOUNT = {
+  mnemonic: [
+    'spatial',
+    'behave',
+    'income',
+    'advice',
+    'guard',
+    'isolate',
+    'circle',
+    'valve',
+    'tag',
+    'foot',
+    'decline',
+    'subway',
+    'furnace',
+    'ancient',
+    'output',
+  ],
+  secret: '8731b6b8cd4b7b67e1e4b76010d8e9f13500ccb5',
+  amount: '16474172439',
+  pkh: 'tz1UJesXieRG8cZHFUad63RwUfFqh9cwGzvW',
+  password: '9zojwTc88E',
+  email: 'qvchryer.svikvvex@tezos.example.org',
+};
+
+const setupKey = async () => {
+  const key = new Key({
+    key: FUNDRAISER_ACCOUNT.mnemonic.join(' '),
+    passphrase: FUNDRAISER_ACCOUNT.password,
+    email: FUNDRAISER_ACCOUNT.email,
+  });
+  await key.ready;
+};
+
+setupKey();
+```
